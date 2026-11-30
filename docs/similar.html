@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paper database: synthetic cardiac MRI literature">
+<meta property="og:description" content="Master's thesis project: synthetic cardiac MR images and masks generated from a patient's clinical profile. Work in progress.">
+<meta property="og:url" content="https://riyaguharoy.github.io/personalized-synthetic-cmri-img-dl/literature.html">
+<meta property="og:image" content="https://riyaguharoy.github.io/personalized-synthetic-cmri-img-dl/assets/social_preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://riyaguharoy.github.io/personalized-synthetic-cmri-img-dl/assets/social_preview.png">
+<title>Similar papers and novelty</title>
+<style>
+/* Layout: narrow header, filter chips by group, one expandable table. Same dark tokens as the project page. */
+:root{--bg:#0a1119;--fg:#e8eef3;--muted:#9db0bf;--line:#27384a;--panel:#0f1923;--accent:#4fd1c0;--accent-soft:#12302f;--heart:#ff6b81;--mono:ui-monospace,Menlo,Consolas,monospace;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--sans);padding-block:28px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent);text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto}
+.back{font:12px var(--mono);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--accent);display:inline-block}
+h1{font-size:clamp(1.5rem,3.6vw,2.1rem);margin:16px 0 6px;letter-spacing:-.02em}
+.lead{color:var(--muted);max-width:70ch;margin:0 0 18px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+input[type=search]{flex:1 1 240px;min-width:0;font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+input[type=search]:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--heart);outline-offset:2px}
+.btn{font:inherit;font-size:.88rem;cursor:pointer;color:var(--accent);background:transparent;border:1px solid var(--accent);border-radius:10px;padding:8px 14px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 22px;margin:6px 0 16px}
+.grp b{display:block;font:11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:.82rem;cursor:pointer;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#06201d;font-weight:600}
+.count{font:12.5px var(--mono);color:var(--muted);margin:2px 0 8px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:820px;font-size:.88rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 11.5px var(--sans);color:var(--muted);white-space:nowrap}
+tr.p{cursor:pointer}tr.p:hover td{background:rgba(79,209,192,.06)}
+tr.p.me td{background:var(--accent-soft)}
+tr.d td{background:rgba(255,255,255,.03);padding:12px 16px}
+.dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:.88rem}
+.dl dt{color:var(--muted)}.dl dd{margin:0}
+.tag{font:11px var(--mono);border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted);margin-left:6px;white-space:nowrap}
+.tag.pp{color:var(--accent);border-color:var(--accent)}
+.caret{color:var(--accent);font-family:var(--mono);margin-right:6px}
+.empty{padding:22px;color:var(--muted)}
+.note{font-size:.85rem;color:var(--muted);margin-top:16px;max-width:80ch}
+td button.rowbtn{all:unset;cursor:pointer;color:var(--fg);font-weight:600}
+td button.rowbtn:focus-visible{outline:2px solid var(--heart);outline-offset:2px}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:0 0 18px}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 14px}
+.card h2{font:600 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.hb{display:grid;grid-template-columns:minmax(70px,max-content) 1fr 2ch;gap:3px 8px;align-items:center;font-size:.8rem}
+.hb i{display:block;height:8px;border-radius:4px;background:var(--accent);min-width:2px}
+.hb span:last-child{color:var(--muted);font-family:var(--mono)}
+th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--fg)}th.s[aria-sort]{color:var(--accent)}
+th .ar{font-family:var(--mono);margin-left:4px}
+.na{color:var(--muted);font-style:italic}
+details.sql{margin-top:22px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 14px}
+details.sql summary{cursor:pointer;font-weight:600}
+details.sql textarea{width:100%;min-height:92px;margin:10px 0 8px;font:13px/1.5 var(--mono);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;resize:vertical}
+details.sql .ex{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.err{color:var(--heart);font:12.5px var(--mono);margin:6px 0;white-space:pre-wrap}
+.res{overflow-x:auto;margin-top:8px}.res table{min-width:0;font-size:.82rem}
+.fail{border:1px solid var(--heart);border-radius:12px;padding:14px 16px;color:var(--fg)}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+<style>
+.sim{min-width:1100px}.sim td{vertical-align:top;font-size:.86rem;line-height:1.5}.sim td.n{background:var(--accent-soft)}
+.sim td b{display:block;margin-bottom:2px}.lv{font:11px var(--mono);color:var(--muted)}
+.close{border:1px solid var(--heart);color:var(--heart);border-radius:999px;font:11px var(--mono);padding:1px 8px;margin-left:6px;white-space:nowrap}
+ul.l{margin:6px 0 0 18px;padding:0;color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">&larr; Back to the project page</a>
+  <h1>Similar papers and where this thesis differs</h1>
+  <p class="lead">The papers closest to this thesis (clinical profile to cardiac MRI), with the last column stating what is different here. The comparison is limited to what each paper's abstract, first page or full text says; the search was not exhaustive (30 Nov 2026). The full database is on the <a href="literature.html">paper database</a> page.</p>
+  <div class="tw"><table class="sim"><thead><tr><th>Paper</th><th>What it generates</th><th>Conditioning</th><th>Evaluation</th><th>Where this thesis is different</th></tr></thead><tbody>
+<tr class="p"><td><b><a href="https://arxiv.org/abs/2606.26764">Cao et al.</a></b>2026 · arXiv 2606.26764<br><span class="close">Closest paper</span></td><td>Cardiac MRI (feature-conditioned)</td><td>Diagnosis, slice count, ED/ES/EF volumes</td><td>Input vs measured volumes: r 0.66 to 0.94<br><span class="lv">Read from arXiv HTML</span></td><td class="n">Conditions on a handful of volume-type values. Mine uses 26 measured features including wall thickness and shape (circularity, septal), reports requested-vs-measured for every feature including the ones that fail (RV EF r 0.55), and adds an anatomy filter, a flow-matching mask stage, utility and membership tests, and a responsiveness test showing EF and myocardial mass are not independently controllable.</td></tr>
+<tr class="p"><td><b><a href="https://arxiv.org/abs/2301.13098">CHeart</a></b>2023 · arXiv 2301.13098<br><span class="close">Closest cardiac generator</span></td><td>4D cardiac segmentations</td><td>Age, gender, weight, height, systolic BP</td><td>Dice, HD, ASSD; LV mass and ED/ES volumes by KL and Wasserstein<br><span class="lv">Read in full</span></td><td class="n">Conditions on demographics, not on measured cardiac features; evaluates distributions, not whether each requested value is reproduced. No memorisation check was found. Mine conditions on mask-derived measurements and tests per-patient agreement and privacy.</td></tr>
+<tr class="p"><td><b><a href="https://arxiv.org/abs/2608.09460">CAN-FLOW</a></b>2026 · arXiv 2608.09460<br><span class="tag">Flow-based</span></td><td>ED biventricular shapes</td><td>Sex, age, BMI</td><td>KL/Wasserstein on 6 phenotypes, coverage, matching distance<br><span class="lv">Read in full</span></td><td class="n">Flow conditioning on demographics for static ED anatomy in healthy UK Biobank subjects. Mine covers both phases, diseased groups (ACDC), 26 clinical measurements, and then synthesises the image.</td></tr>
+<tr class="p"><td><b><a href="https://arxiv.org/abs/2505.03426">Li 2025</a></b>2025 · arXiv 2505.03426<br><span class="tag">Measured features</span></td><td>Four-chamber cine CMR</td><td>82 cardiac phenotypes</td><td>FID, FVD, disease classification, phenotype regression<br><span class="lv">Abstract or first page</span></td><td class="n">Conditions on many phenotypes but generates images directly with no mask, so no anatomy check or mask-level control. Mine goes features to mask to image, so the anatomy is explicit and can be edited.</td></tr>
+<tr class="p"><td><b><a href="https://arxiv.org/abs/2403.19508">Skorupko 2025</a></b>2025 · arXiv 2403.19508<br><span class="tag">Text plus masks</span></td><td>CMR images</td><td>Text (sex, age, BMI, condition) and masks</td><td>FID, heart-failure classifier accuracy<br><span class="lv">Abstract or first page</span></td><td class="n">Needs a mask as input and uses coarse text attributes. Mine produces the mask itself from numeric measurements.</td></tr>
+<tr class="p"><td><b><a href="https://arxiv.org/abs/2608.24342">Rodriguez 2026</a></b>2026 · arXiv 2608.24342<br><span class="tag">Text metadata</span></td><td>CMR slices</td><td>Pathology, BMI group, sex, age group, slice position as text</td><td>MAE, MS-SSIM, FID, FRD, diversity, subgroup FID<br><span class="lv">Abstract or first page</span></td><td class="n">Categorical text conditions only; no numeric clinical measurements and no mask stage. Mine uses continuous measured features.</td></tr>
+<tr class="p"><td><b><a href="https://arxiv.org/abs/2603.04340">Edirisooriya 2026</a></b>2026 · arXiv 2603.04340<br><span class="tag">Mask-to-image with privacy</span></td><td>Masks (DDPM), then CMR images</td><td>None (masks only)</td><td>Fidelity, Dice utility, nearest-neighbour and membership inference<br><span class="lv">Abstract or first page</span></td><td class="n">Same two-stage idea and a similar evaluation (fidelity, utility, privacy), but masks are unconditional, no clinical features. Mine conditions the mask on patient features and tests whether the features are reproduced.</td></tr>
+<tr class="p"><td><b><a href="https://arxiv.org/abs/2303.12644">Reynaud et al.</a></b>2023 · MICCAI, arXiv 2303.12644<br><span class="tag">Feature-conditioned, other modality</span></td><td>Echo videos</td><td>Clinical features (e.g. EF)</td><td>Not compared in detail<br><span class="lv">Title level only</span></td><td class="n">Echocardiography, a different modality, and a single driving feature. Mine is cardiac MRI with 26 features at once.</td></tr>
+<tr class="p"><td><b><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7542728">Diller 2020</a></b>2020 · BMC Medical Imaging<br><span class="tag">Unconditional GAN</span></td><td>CMR frames (repaired tetralogy of Fallot)</td><td>None (latent vector)</td><td>Observer test, sliced Wasserstein, segmentation variability<br><span class="lv">Abstract or first page</span></td><td class="n">Unconditional: no way to ask for a particular patient. Mine is conditioned on a clinical profile.</td></tr>
+<tr class="p"><td><b><a href="https://rd.springer.com/chapter/10.1007/978-3-030-93722-5_9">Beetz et al.</a></b>2021 · STACOM 2021<br><span class="tag">Subgroup-conditioned VAE</span></td><td>3D biventricular point clouds</td><td>Subgroup</td><td>Chamfer distance, volumes, latent variation<br><span class="lv">Abstract or first page</span></td><td class="n">Conditions on a subgroup label and outputs point clouds. Mine uses continuous measured values and outputs masks and images.</td></tr>
+</tbody></table></div>
+  <h2 style="margin-top:28px">Found by title only, not yet compared</h2>
+  <ul class="l"><li>Deleat-besson et al., MICCAI 2025: controllable latent diffusion to evaluate cardiac segmentation.</li><li>Di Folco et al., 2024: differentially private 3D controllable latent diffusion.</li><li>CardioDiT, MICCAI 2026.</li></ul>
+  <p class="note">The "different" column describes the thesis as measured in this project (ACDC, 100 patients, 26 features from masks). It does not claim that no other work has done any single piece of it. Papers marked abstract or title level should be read in full before the novelty claim goes into the thesis or the CBMS paper.</p>
+</div>
+</body></html>
